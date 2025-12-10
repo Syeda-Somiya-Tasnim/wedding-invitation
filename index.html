@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahsan & Tasnim - Wedding Invitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            50% {
+                transform: translateY(-20px) translateX(10px);
+            }
+        }
+        @keyframes ringsFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes bismillahGlow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(147, 51, 234, 0.5),
+                             0 0 20px rgba(147, 51, 234, 0.3),
+                             0 0 30px rgba(147, 51, 234, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(147, 51, 234, 0.8),
+                             0 0 30px rgba(147, 51, 234, 0.5),
+                             0 0 40px rgba(147, 51, 234, 0.3);
+            }
+        }
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .float-particle {
+            animation: float 7s ease-in-out infinite;
+        }
+        .pulse-heart {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .ring-left {
+            animation: ringsFloat 3s ease-in-out infinite;
+        }
+        .ring-right {
+            animation: ringsFloat 3s ease-in-out infinite 0.5s;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        .slide-up {
+            animation: slideUp 1s ease-out forwards;
+            opacity: 0;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+        .rotate-slow {
+            animation: rotate 20s linear infinite;
+        }
+        .bismillah-glow {
+            animation: bismillahGlow 3s ease-in-out infinite;
+        }
+        .sparkle {
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+        .delay-1000 { animation-delay: 1s; }
+        .delay-1200 { animation-delay: 1.2s; }
+        .delay-1400 { animation-delay: 1.4s; }
+        .delay-1600 { animation-delay: 1.6s; }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100 flex items-center justify-center p-2 sm:p-4 py-4 sm:py-8 overflow-y-auto relative">
+    
+    <!-- Floating hearts -->
+    <div id="hearts-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+    
+    <!-- Floating particles -->
+    <div id="particles-container" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Main invitation card -->
+    <div class="relative max-w-3xl w-full bg-white/95 backdrop-blur-sm rounded-2xl sm:rounded-3xl shadow-2xl overflow-visible my-4 sm:my-8 fade-in z-10">
+        <!-- Top border with shimmer -->
+        <div class="h-2 bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 relative overflow-hidden">
+            <div class="absolute inset-0 shimmer"></div>
+        </div>
+
+        <div class="p-4 sm:p-6 md:p-12">
+            <!-- Bismillah Section - At the very top -->
+            <div class="text-center mb-6 sm:mb-8 slide-up">
+                <!-- Decorative sparkles around Bismillah -->
+                <div class="relative inline-block">
+                    <div class="absolute -top-2 -left-2 w-3 h-3 sm:w-4 sm:h-4 bg-purple-400 rounded-full sparkle delay-200"></div>
+                    <div class="absolute -top-3 -right-1 w-2 h-2 sm:w-3 sm:h-3 bg-pink-400 rounded-full sparkle delay-400"></div>
+                    <div class="absolute -bottom-2 -left-3 w-2 h-2 sm:w-3 sm:h-3 bg-blue-400 rounded-full sparkle delay-600"></div>
+                    <div class="absolute -bottom-1 -right-2 w-3 h-3 sm:w-4 sm:h-4 bg-purple-400 rounded-full sparkle delay-800"></div>
+                    
+                    <p class="text-3xl sm:text-4xl md:text-5xl text-purple-600 mb-3 sm:mb-4 bismillah-glow" style="font-family: Georgia, serif" dir="rtl">
+                        بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+                    </p>
+                </div>
+                <div class="w-32 sm:w-48 h-0.5 bg-gradient-to-r from-transparent via-purple-400 to-transparent mx-auto mb-3 sm:mb-4"></div>
+            </div>
+
+            <!-- Wedding Rings with rotation effect -->
+            <div class="flex items-center justify-center mb-4 sm:mb-6">
+                <div class="relative">
+                    <!-- Rotating glow effect -->
+                    <div class="absolute inset-0 rotate-slow opacity-30">
+                        <div class="absolute left-1/2 top-1/2 w-24 sm:w-32 h-24 sm:h-32 -ml-12 sm:-ml-16 -mt-12 sm:-mt-16 bg-gradient-to-r from-pink-300 to-purple-300 rounded-full blur-2xl"></div>
+                    </div>
+                    
+                    <!-- Left Ring -->
+                    <div class="absolute -left-6 sm:-left-10 top-0 w-12 h-12 sm:w-20 sm:h-20 rounded-full border-3 sm:border-4 border-pink-400 ring-left" 
+                         style="box-shadow: 0 0 25px rgba(244, 114, 182, 0.6)"></div>
+                    
+                    <!-- Right Ring -->
+                    <div class="absolute -right-6 sm:-right-10 top-0 w-12 h-12 sm:w-20 sm:h-20 rounded-full border-3 sm:border-4 border-purple-400 ring-right" 
+                         style="box-shadow: 0 0 25px rgba(192, 132, 252, 0.6)"></div>
+                    
+                    <!-- Center Heart -->
+                    <div class="relative z-10">
+                        <svg class="w-10 h-10 sm:w-14 sm:h-14 text-rose-500 fill-rose-500 pulse-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Couple names -->
+            <div class="text-center mb-6 sm:mb-8 mt-12 sm:mt-20 slide-up delay-200">
+                <h1 class="text-3xl sm:text-5xl md:text-7xl text-gray-800 mb-3 sm:mb-4" style="font-family: Georgia, serif">
+                    Ahsan & Tasnim
+                </h1>
+                <div class="w-32 sm:w-40 h-0.5 sm:h-1 bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 mx-auto mb-3 sm:mb-4 relative overflow-hidden">
+                    <div class="absolute inset-0 shimmer"></div>
+                </div>
+                <p class="text-base sm:text-xl text-gray-600 italic">
+                    Together with their families
+                </p>
+            </div>
+
+            <!-- Islamic greeting -->
+            <div class="text-center mb-4 sm:mb-6 slide-up delay-400">
+                <p class="text-2xl sm:text-3xl text-purple-600 mb-2 sm:mb-3" style="font-family: Georgia, serif">
+                    Assalamu'alaikum
+                </p>
+            </div>
+
+            <!-- Quranic verse -->
+            <div class="bg-gradient-to-r from-pink-50 via-purple-50 to-blue-50 border-l-2 sm:border-l-4 border-purple-400 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8 slide-up delay-500">
+                <p class="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed mb-2 sm:mb-3 italic">
+                    "O mankind! Be conscious of your Lord who created you from a single soul, and out of it created its mate, and from the two spread countless men and women. And be conscious of Allah, in whose name you appeal to one another, and be mindful of your ties of kinship. Surely Allah is ever watchful over you."
+                </p>
+                <p class="text-xs text-purple-600 text-right font-semibold">
+                    — QS. An-Nisa' (4): 1
+                </p>
+            </div>
+
+            <!-- Invitation text -->
+            <div class="text-center mb-6 sm:mb-8 slide-up delay-600">
+                <p class="text-xl sm:text-2xl text-gray-700 mb-1 sm:mb-2">
+                    Request the honor of your presence
+                </p>
+                <p class="text-base sm:text-lg text-gray-600">
+                    at the celebration of our marriage
+                </p>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="mb-6 sm:mb-8 slide-up delay-700">
+                <div id="countdown-display" class="hidden">
+                    <div class="grid grid-cols-4 gap-1.5 sm:gap-3 max-w-lg mx-auto px-2">
+                        <div class="bg-gradient-to-br from-pink-400 to-pink-500 rounded-lg sm:rounded-xl p-2 sm:p-4 text-white text-center shadow-lg transform hover:scale-105 transition-transform">
+                            <div class="text-xl sm:text-3xl md:text-4xl font-bold mb-0 sm:mb-1 leading-tight" id="days">00</div>
+                            <div class="text-[9px] sm:text-xs uppercase font-semibold leading-tight">Days</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-400 to-purple-500 rounded-lg sm:rounded-xl p-2 sm:p-4 text-white text-center shadow-lg transform hover:scale-105 transition-transform">
+                            <div class="text-xl sm:text-3xl md:text-4xl font-bold mb-0 sm:mb-1 leading-tight" id="hours">00</div>
+                            <div class="text-[9px] sm:text-xs uppercase font-semibold leading-tight">Hours</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-400 to-blue-500 rounded-lg sm:rounded-xl p-2 sm:p-4 text-white text-center shadow-lg transform hover:scale-105 transition-transform">
+                            <div class="text-xl sm:text-3xl md:text-4xl font-bold mb-0 sm:mb-1 leading-tight" id="minutes">00</div>
+                            <div class="text-[9px] sm:text-xs uppercase font-semibold leading-tight">Minutes</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-indigo-400 to-indigo-500 rounded-lg sm:rounded-xl p-2 sm:p-4 text-white text-center shadow-lg transform hover:scale-105 transition-transform">
+                            <div class="text-xl sm:text-3xl md:text-4xl font-bold mb-0 sm:mb-1 leading-tight" id="seconds">00</div>
+                            <div class="text-[9px] sm:text-xs uppercase font-semibold leading-tight">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="start-button-container" class="text-center">
+                    <button id="start-countdown-btn" class="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white px-6 sm:px-10 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold hover:from-pink-600 hover:via-purple-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-2xl relative overflow-hidden">
+                        <span class="relative z-10">Start Countdown ⏰</span>
+                        <div class="absolute inset-0 shimmer"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Event details -->
+            <div class="space-y-4 sm:space-y-6 mb-6 sm:mb-8 slide-up delay-800">
+                <div class="flex items-center justify-center gap-2 sm:gap-3 text-gray-700">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-pink-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span class="text-base sm:text-lg font-medium">20th December 2025</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 sm:gap-3 text-gray-700">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-purple-500 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="text-base sm:text-lg font-medium">8:00 PM</span>
+                </div>
+
+                <div class="flex items-start justify-center gap-2 sm:gap-3 text-gray-700 px-2">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-blue-500 flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <div class="text-center">
+                        <p class="text-base sm:text-lg font-medium">Ononna Square and Community Center</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center">
+                    <a href="https://share.google/kpypYByn688M15cR4" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm font-medium hover:from-pink-600 hover:to-purple-600 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                        </svg>
+                        Get Directions
+                    </a>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="w-32 sm:w-48 h-px bg-gradient-to-r from-transparent via-purple-300 to-transparent mx-auto mb-6 sm:mb-8"></div>
+
+            <!-- Response section -->
+            <div class="text-center slide-up delay-1000">
+                <p class="text-gray-700 mb-2 text-base sm:text-lg leading-relaxed px-2">
+                    Your prayers and presence would mean the world to us
+                </p>
+            </div>
+
+            <!-- Footer message -->
+            <div class="text-center mt-6 sm:mt-8 slide-up delay-1200">
+                <p class="text-sm sm:text-base text-gray-500 italic">
+                    We can't wait to celebrate with you! ❤️
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom border with shimmer -->
+        <div class="h-2 bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 relative overflow-hidden">
+            <div class="absolute inset-0 shimmer"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartCount = window.innerWidth < 640 ? 15 : 25; // Fewer hearts on mobile
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            heart.setAttribute('class', 'absolute text-pink-300 opacity-30 pulse-heart');
+            heart.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            heart.setAttribute('viewBox', '0 0 24 24');
+            heart.setAttribute('fill', 'currentColor');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            const size = window.innerWidth < 640 ? (Math.random() * 15 + 10) : (Math.random() * 25 + 15);
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z');
+            heart.appendChild(path);
+            heartsContainer.appendChild(heart);
+        }
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles-container');
+        const particleCount = window.innerWidth < 640 ? 10 : 20; // Fewer particles on mobile
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'absolute rounded-full bg-white opacity-40 float-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            const size = Math.random() * 6 + 3;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.animationDuration = (5 + Math.random() * 5) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Countdown timer
+        const weddingDate = new Date('2025-12-20T20:00:00+06:00');
+        let countdownInterval = null;
+        
+        function updateCountdown() {
+            const now = new Date();
+            const difference = weddingDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((difference / 1000 / 60) % 60);
+                const seconds = Math.floor((difference / 1000) % 60);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            } else {
+                // Event has passed - show celebration message
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+            }
+        }
+
+        // Start countdown button
+        document.getElementById('start-countdown-btn').addEventListener('click', function() {
+            // Hide button with fade
+            const btnContainer = document.getElementById('start-button-container');
+            btnContainer.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+            btnContainer.style.opacity = '0';
+            btnContainer.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                btnContainer.style.display = 'none';
+                // Show countdown with fade in
+                const countdownDisplay = document.getElementById('countdown-display');
+                countdownDisplay.classList.remove('hidden');
+                countdownDisplay.style.opacity = '0';
+                countdownDisplay.style.transform = 'scale(0.9)';
+                countdownDisplay.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+                
+                setTimeout(() => {
+                    countdownDisplay.style.opacity = '1';
+                    countdownDisplay.style.transform = 'scale(1)';
+                }, 50);
+                
+                // Start the countdown
+                updateCountdown();
+                countdownInterval = setInterval(updateCountdown, 1000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
